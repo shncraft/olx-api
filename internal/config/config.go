@@ -18,6 +18,8 @@ type Config struct {
 	IdleTimeout       time.Duration
 	ShutdownTimeout   time.Duration
 	ReadHeaderTimeout time.Duration
+
+	DatabaseURL string
 }
 
 func Load() (Config, error) {
@@ -31,6 +33,7 @@ func Load() (Config, error) {
 		IdleTimeout:       getDuration("IDLE_TIMEOUT", 60*time.Second),
 		ShutdownTimeout:   getDuration("SHUTDOWN_TIMEOUT", 10*time.Second),
 		ReadHeaderTimeout: getDuration("READ_HEADER_TIMEOUT", 5*time.Second),
+		DatabaseURL:       getEnv("DATABASE_URL", ""),
 	}
 
 	if err := cfg.Validate(); err != nil {

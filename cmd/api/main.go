@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/shncraft/olx-api/internal/config"
+	"github.com/shncraft/olx-api/internal/db"
 	"github.com/shncraft/olx-api/internal/handlers"
 )
 
@@ -13,6 +14,13 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to load config: %v", err)
 	}
+
+	_, err = db.Connect(cfg.DatabaseURL)
+	if err != nil {
+		log.Fatalf("main.db.connect: %v", err)
+	}
+
+	log.Printf("database connected!")
 
 	mux := http.NewServeMux()
 
