@@ -24,9 +24,11 @@ func main() {
 
 	mux := http.NewServeMux()
 
+	lh := handlers.New(conn)
+
 	mux.HandleFunc("GET /healthz", handlers.Health)
-	mux.HandleFunc("GET /listings", handlers.List(conn))
-	mux.HandleFunc("DELETE /listings/{id}", handlers.DeleteListing(conn))
+	mux.HandleFunc("GET /listings", lh.List)
+	mux.HandleFunc("DELETE /listings/{id}", lh.Delete)
 
 	srv := http.Server{
 		Addr:              ":" + cfg.Port,
