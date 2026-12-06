@@ -15,7 +15,7 @@ func main() {
 		log.Fatalf("main.config.env: %v", err)
 	}
 
-	_, err = db.Connect(cfg.DatabaseURL)
+	conn, err := db.Connect(cfg.DatabaseURL)
 	if err != nil {
 		log.Fatalf("main.db.connect: %v", err)
 	}
@@ -25,6 +25,7 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /healthz", handlers.Health)
+	mux.HandleFunc("GET /listings", handlers.List(conn))
 
 	srv := http.Server{
 		Addr:              ":" + cfg.Port,
